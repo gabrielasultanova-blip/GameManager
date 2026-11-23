@@ -42,12 +42,58 @@ namespace Game_Manager_Core.Services
             }
         }
 
-        public async Task<List<Character>> GetAllCharactersAsync()
+
+        public async Task<List<Character>> GetAllCharactersAsync(
+            string? search = null,
+            string? role = null,
+            string? sortOrder = null)
         {
-            return await context_new.Characters
+            var query = context_new.Characters
                 .Include(c => c.Game)
-                .ToListAsync();
+                .Where(c => true);
+
+            // Search by first name or last name
+            if (!string.IsNullOrEmpty(search))
+            {
+                query = query.Where(c =>
+                    c.FirstName.Contains(search) ||
+                    c.LastName.Contains(search));
+            }
+
+            // Filter by role
+            if (!string.IsNullOrEmpty(role))
+            {
+                query = query.Where(c =>
+                    c.Role.Contains(role));
+            }
+
+            // Sort
+            switch (sortOrder)
+            {
+                case "name_asc":
+                    query = query.OrderBy(c => c.FirstName)
+                        .ThenBy(c => c.LastName);
+                    break;
+
+                case "name_desc":
+                    query = query.OrderByDescending(c => c.FirstName)
+                        .ThenByDescending(c => c.LastName);
+                    break;
+
+                case "role":
+                    query = query.OrderBy(c => c.Role)
+                        .ThenBy(c => c.FirstName);
+                    break;
+
+                default:
+                    query = query.OrderBy(c => c.FirstName)
+                        .ThenBy(c => c.LastName);
+                    break;
+            }
+
+            return await query.ToListAsync();
         }
+
 
         public async Task<Character?> GetCharacterByIdAsync(int id)
         {

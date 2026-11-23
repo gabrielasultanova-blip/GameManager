@@ -9,7 +9,10 @@ namespace Game_Manager_Core.Interfaces
 {
     public interface ICharacterService
     {
-        Task<List<Character>> GetAllCharactersAsync();
+        Task<List<Character>> GetAllCharactersAsync(
+            string? search = null,
+            string? role = null,
+            string? sortOrder = null);
         Task<Character?> GetCharacterByIdAsync(int id);
         Task<Character?> GetCharacterDetailsAsync(int id);
         Task AddCharacterAsync(Character character);

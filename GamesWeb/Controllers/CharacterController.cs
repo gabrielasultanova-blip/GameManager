@@ -44,6 +44,31 @@ namespace GamesWeb.Controllers
             return View(model);
         }
 
+
+        [HttpGet]
+        public async Task<IActionResult> GetFilteredCharacters(
+            string? search,
+            string? role,
+            string? sortOrder)
+        {
+            var characters =
+                await characterService.GetAllCharactersAsync(
+                    search, role, sortOrder);
+
+            var result = characters.Select(c => new
+            {
+                id = c.Id,
+                firstName = c.FirstName,
+                lastName = c.LastName,
+                role = c.Role,
+                age = c.Age,
+                gameTitle = c.Game.Title
+            }).ToList();
+
+            return Json(result);
+        }
+
+
         public async Task<IActionResult> Details(int id)
         {
             var character =
