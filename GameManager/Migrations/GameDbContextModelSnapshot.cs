@@ -55,6 +55,26 @@ namespace GameManager.Migrations
                     b.HasIndex("GameId");
 
                     b.ToTable("Characters");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 27,
+                            Age = 28,
+                            FirstName = "Grace",
+                            GameId = 12,
+                            LastName = "Ashcroft",
+                            Role = "FBI Analyst"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Age = 51,
+                            FirstName = "Leon",
+                            GameId = 12,
+                            LastName = "Kennedy",
+                            Role = "Protagonist"
+                        });
                 });
 
             modelBuilder.Entity("GameManager.Entities.CharacterWeapon", b =>
@@ -70,6 +90,23 @@ namespace GameManager.Migrations
                     b.HasIndex("WeaponId");
 
                     b.ToTable("CharacterWeapons");
+
+                    b.HasData(
+                        new
+                        {
+                            CharacterId = 27,
+                            WeaponId = 14
+                        },
+                        new
+                        {
+                            CharacterId = 27,
+                            WeaponId = 16
+                        },
+                        new
+                        {
+                            CharacterId = 28,
+                            WeaponId = 15
+                        });
                 });
 
             modelBuilder.Entity("GameManager.Entities.Game", b =>
@@ -106,6 +143,17 @@ namespace GameManager.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Games");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 12,
+                            AgeRating = "M",
+                            Developer = "Capcom",
+                            Genre = "Survival Horror",
+                            ReleaseYear = 2026,
+                            Title = "Resident Evil Requiem"
+                        });
                 });
 
             modelBuilder.Entity("GameManager.Entities.Weapon", b =>
@@ -132,6 +180,29 @@ namespace GameManager.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Weapons");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 14,
+                            Damage = 25,
+                            Name = "Handgun",
+                            Type = "Pistol"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Damage = 80,
+                            Name = "Shotgun",
+                            Type = "Shotgun"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Damage = 15,
+                            Name = "Combat Knife",
+                            Type = "Melee"
+                        });
                 });
 
             modelBuilder.Entity("GameManager.Entities.Character", b =>
@@ -139,7 +210,7 @@ namespace GameManager.Migrations
                     b.HasOne("GameManager.Entities.Game", "Game")
                         .WithMany("Characters")
                         .HasForeignKey("GameId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Game");
@@ -150,13 +221,13 @@ namespace GameManager.Migrations
                     b.HasOne("GameManager.Entities.Character", "Character")
                         .WithMany("CharacterWeapons")
                         .HasForeignKey("CharacterId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GameManager.Entities.Weapon", "Weapon")
                         .WithMany("CharacterWeapons")
                         .HasForeignKey("WeaponId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Character");

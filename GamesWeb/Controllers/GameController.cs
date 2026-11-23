@@ -181,14 +181,34 @@ namespace GamesWeb.Controllers
             return View(model);
         }
 
+
         [HttpPost]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            await gameService.DeleteGameAsync(id);
+            try
+            {
+                await gameService.DeleteGameAsync(id);
 
-            return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+
+                var game = await gameService.GetGameByIdAsync(id);
+
+                if (game == null)
+                    return NotFound();
+
+                return View("Delete", new GameDeleteViewModel
+                {
+                    Id = game.Id,
+                    Title = game.Title
+                });
+            }
         }
+
     }
 }
 

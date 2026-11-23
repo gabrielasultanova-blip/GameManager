@@ -31,22 +31,18 @@ namespace Game_Manager_Core.Services
                 .Include(g => g.Characters)
                 .FirstOrDefaultAsync(g => g.Id == id);
 
-            if (game != null)
+            if (game == null)
+                return;
+
+            if (game.Characters.Any())
             {
-                var characterIds = game.Characters
-                    .Select(c => c.Id)
-                    .ToList();
-
-                var characterWeapons = await context_new.CharacterWeapons
-                    .Where(cw => characterIds.Contains(cw.CharacterId))
-                    .ToListAsync();
-
-                context_new.CharacterWeapons.RemoveRange(characterWeapons);
-                context_new.Characters.RemoveRange(game.Characters);
-                context_new.Games.Remove(game);
-
-                await context_new.SaveChangesAsync();
+                throw new InvalidOperationException(
+                    "Не можете да изтриете игра, която има герои!"
+                );
             }
+
+            context_new.Games.Remove(game);
+            await context_new.SaveChangesAsync();
         }
 
         public async Task<List<Game>> GetAllGamesAsync(string? search = null, string? genre = null, string? sortOrder = null)

@@ -1,4 +1,5 @@
-﻿using GameManager.Entities;
+﻿using GameManager.Configurations;
+using GameManager.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Identity.Client;
@@ -27,20 +28,10 @@ namespace GameManager.Migrations
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<CharacterWeapon>()
-                .HasKey(cw => new { cw.CharacterId, cw.WeaponId });
-
-            modelBuilder.Entity<CharacterWeapon>()
-                .HasOne(cw => cw.Character)
-                .WithMany(c => c.CharacterWeapons)
-                .HasForeignKey(cw => cw.CharacterId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<CharacterWeapon>()
-                .HasOne(cw => cw.Weapon)
-                .WithMany(w => w.CharacterWeapons)
-                .HasForeignKey(cw => cw.WeaponId)
-                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.ApplyConfiguration(new CharacterConfiguration());
+            modelBuilder.ApplyConfiguration(new GameConfiguration());
+            modelBuilder.ApplyConfiguration(new WeaponConfiguration());
+            modelBuilder.ApplyConfiguration(new CharacterWeaponConfiguration());
         }
 
     }
