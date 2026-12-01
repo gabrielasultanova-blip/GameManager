@@ -34,6 +34,11 @@ namespace GameManager.Configurations
                 .IsRequired()
                 .HasMaxLength(100);
 
+            builder.HasOne(g => g.User)
+                .WithMany(u => u.Games)
+                .HasForeignKey(g => g.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
                 new Game
                 {

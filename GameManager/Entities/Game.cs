@@ -32,6 +32,10 @@ namespace GameManager.Entities
         public string Developer { get; set; } 
 
         public ICollection<Character> Characters { get; set; } = new List<Character>();
+
+        public Guid? UserId { get; set; }
+
+        public User? User { get; set; }
     }
 }
 

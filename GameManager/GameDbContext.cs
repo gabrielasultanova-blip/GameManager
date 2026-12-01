@@ -1,28 +1,22 @@
 ﻿using GameManager.Configurations;
 using GameManager.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Microsoft.Identity.Client;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+
 namespace GameManager
 {
-    public class GameDbContext: DbContext
+    public class GameDbContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     {
         public GameDbContext(DbContextOptions<GameDbContext> options)
-          : base(options)
+            : base(options)
         {
         }
 
-        public DbSet<Game> Games { get; set; }  
+        public DbSet<Game> Games { get; set; }
         public DbSet<Character> Characters { get; set; }
         public DbSet<Weapon> Weapons { get; set; }
         public DbSet<CharacterWeapon> CharacterWeapons { get; set; }
-
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -32,6 +26,8 @@ namespace GameManager
             modelBuilder.ApplyConfiguration(new GameConfiguration());
             modelBuilder.ApplyConfiguration(new WeaponConfiguration());
             modelBuilder.ApplyConfiguration(new CharacterWeaponConfiguration());
+
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }
