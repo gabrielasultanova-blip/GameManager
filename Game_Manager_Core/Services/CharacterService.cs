@@ -1,6 +1,6 @@
 ﻿using Game_Manager_Core.Interfaces;
+using GameManager;
 using GameManager.Entities;
-using GameManager.Migrations;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

@@ -1,6 +1,5 @@
 ﻿using Game_Manager_Core.Interfaces;
 using GameManager.Entities;
-using GameManager.Migrations;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -8,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using GameManager;
 
 namespace Game_Manager_Core.Services
 {

@@ -9,7 +9,7 @@ using System.Linq;
 using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
-namespace GameManager.Migrations
+namespace GameManager
 {
     public class GameDbContext: DbContext
     {
@@ -33,6 +33,5 @@ namespace GameManager.Migrations
             modelBuilder.ApplyConfiguration(new WeaponConfiguration());
             modelBuilder.ApplyConfiguration(new CharacterWeaponConfiguration());
         }
-
     }
 }

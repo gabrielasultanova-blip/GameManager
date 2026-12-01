@@ -1,7 +1,7 @@
-using GameManager.Migrations;
 using Microsoft.EntityFrameworkCore;
 using Game_Manager_Core.Interfaces;
 using Game_Manager_Core.Services;
+using GameManager;
 
 var builder = WebApplication.CreateBuilder(args);
 
