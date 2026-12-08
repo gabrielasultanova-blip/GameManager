@@ -1,0 +1,67 @@
+﻿@model GamesWeb.ViewModels.User.LoginViewModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<h2>Вход в системата</h2>
+
+<form asp-controller="Account"
+      asp-action="Login"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Username" class="form-label">
+            Потребителско име
+        </label>
+
+        <input asp-for="Username"
+               class="form-control" />
+
+        <span asp-validation-for="Username"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">
+            Парола
+        </label>
+
+        <input asp-for="Password"
+               type="password"
+               class="form-control" />
+
+        <span asp-validation-for="Password"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="RememberMe"
+               class="form-check-input" />
+
+        <label asp-for="RememberMe"
+               class="form-check-label">
+            Запомни ме
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Вход
+    </button>
+
+    <a asp-controller="Account"
+       asp-action="Register"
+       class="btn btn-secondary">
+        Регистрация
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
